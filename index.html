@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Happy Birthday Card</title>
+  <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;600&family=Playfair+Display:ital,wght@0,700;1,700&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: radial-gradient(circle at top left, #2b1055, #120428, #000000);
+      font-family: 'Kanit', sans-serif;
+      overflow: hidden;
+      color: #fff;
+    }
+
+    .bg-glow {
+      position: absolute;
+      width: 350px;
+      height: 350px;
+      background: linear-gradient(45deg, #ff007f, #7928ca);
+      border-radius: 50%;
+      filter: blur(120px);
+      opacity: 0.5;
+      z-index: 0;
+      animation: floatGlow 8s infinite alternate ease-in-out;
+    }
+
+    .bg-glow:nth-child(2) {
+      background: linear-gradient(45deg, #ffbe0b, #fb5607);
+      right: 15%;
+      bottom: 10%;
+      animation-delay: -4s;
+    }
+
+    @keyframes floatGlow {
+      0% { transform: translate(-30px, -20px) scale(1); }
+      100% { transform: translate(30px, 20px) scale(1.2); }
+    }
+
+    .card-container {
+      position: relative;
+      z-index: 10;
+      width: 90%;
+      max-width: 420px;
+      perspective: 1000px;
+    }
+
+    .card {
+      background: rgba(255, 255, 255, 0.08);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      border-radius: 28px;
+      padding: 40px 30px;
+      text-align: center;
+      box-shadow: 0 25px 50px rgba(0, 0, 0, 0.5);
+      transition: transform 0.6s cubic-bezier(0.23, 1, 0.32, 1);
+    }
+
+    .card:hover {
+      transform: translateY(-6px);
+    }
+
+    .cake {
+      position: relative;
+      width: 120px;
+      height: 90px;
+      margin: 20px auto 30px;
+    }
+
+    .plate {
+      position: absolute;
+      bottom: -8px;
+      left: -10px;
+      width: 140px;
+      height: 10px;
+      background: #e2e8f0;
+      border-radius: 10px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.4);
+    }
+
+    .layer {
+      position: absolute;
+      width: 100%;
+      background: #ff758f;
+      border-radius: 12px 12px 4px 4px;
+    }
+
+    .layer-bottom {
+      bottom: 0;
+      height: 40px;
+      background: linear-gradient(to right, #ff4d6d, #ff758f);
+    }
+
+    .layer-top {
+      bottom: 40px;
+      left: 10px;
+      width: 100px;
+      height: 35px;
+      background: linear-gradient(to right, #ff8fa3, #ffb3c1);
+    }
+
+    .icing {
+      position: absolute;
+      top: 15px;
+      left: 10px;
+      width: 100px;
+      height: 14px;
+      background: #fff0f3;
+      border-radius: 12px 12px 8px 8px;
+    }
+
+    .candle {
+      position: absolute;
+      top: -12px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 10px;
+      height: 28px;
+      background: repeating-linear-gradient(45deg, #fff, #fff 4px, #ffbe0b 4px, #ffbe0b 8px);
+      border-radius: 3px;
+    }
+
+    .flame {
+      position: absolute;
+      top: -18px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 12px;
+      height: 18px;
+      background: radial-gradient(circle, #fff 20%, #ffbe0b 60%, #fb5607 100%);
+      border-radius: 50% 50% 20% 20%;
+      box-shadow: 0 0 15px #ffbe0b, 0 0 30px #fb5607;
+      animation: flicker 0.8s infinite alternate;
+      transition: opacity 0.4s ease, transform 0.4s ease;
+    }
+
+    .flame.out {
+      opacity: 0;
+      transform: translateX(-50%) scale(0);
+    }
+
+    @keyframes flicker {
+      0% { transform: translateX(-50%) scale(1) rotate(-2deg); }
+      100% { transform: translateX(-50%) scale(1.1) rotate(2deg); }
+    }
+
+    .subtitle {
+      font-size: 0.9rem;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: #ffbe0b;
+      margin-bottom: 8px;
+    }
+
+    h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.5rem;
+      background: linear-gradient(to right, #fff, #ffd166, #ff758f);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 16px;
+      line-height: 1.2;
+    }
+
+    .message {
+      font-size: 1rem;
+      font-weight: 300;
+      line-height: 1.7;
+      color: rgba(255, 255, 255, 0.88);
+      margin-bottom: 28px;
+    }
+
+    .btn-wish {
+      background: linear-gradient(135deg, #ff007f, #ffbe0b);
+      border: none;
+      padding: 14px 32px;
+      border-radius: 50px;
+      color: #fff;
+      font-family: 'Kanit', sans-serif;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      box-shadow: 0 10px 25px rgba(255, 0, 127, 0.4);
+      transition: all 0.3s ease;
+    }
+
+    .btn-wish:hover {
+      transform: scale(1.05);
+      box-shadow: 0 15px 30px rgba(255, 0, 127, 0.6);
+    }
+
+    .btn-wish:active {
+      transform: scale(0.97);
+    }
+
+    canvas {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 20;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="bg-glow"></div>
+  <div class="bg-glow"></div>
+  <canvas id="confetti"></canvas>
+
+  <div class="card-container">
+    <div class="card">
+      <div class="subtitle">Special Day</div>
+      <h1>Happy Birthday!</h1>
+
+      <div class="cake">
+        <div class="plate"></div>
+        <div class="layer layer-bottom"></div>
+        <div class="layer layer-top"></div>
+        <div class="icing"></div>
+        <div class="candle">
+          <div class="flame" id="flame"></div>
+        </div>
+      </div>
+
+      <p class="message" id="wishText">
+        ขอให้ปีนี้เป็นปีที่เต็มไปด้วยรอยยิ้ม ความสุข และความสำเร็จในทุกสิ่งที่ตั้งใจไว้ สุขภาพแข็งแรงและเจอแต่เรื่องดีๆ ตลอดทั้งปีนะ!
+      </p>
+
+      <button class="btn-wish" id="actionBtn" onclick="celebrate()">อธิษฐานแล้วเป่าเทียน</button>
+    </div>
+  </div>
+
+  <script>
+    const canvas = document.getElementById('confetti');
+    const ctx = canvas.getContext('2d');
+    let pieces = [];
+    let animationId;
+
+    function resizeCanvas() {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+    }
+    window.addEventListener('resize', resizeCanvas);
+    resizeCanvas();
+
+    const colors = ['#ff007f', '#ffbe0b', '#00f5d4', '#9b5de5', '#ffffff', '#ff758f'];
+
+    function createConfetti(count) {
+      for (let i = 0; i < count; i++) {
+        pieces.push({
+          x: Math.random() * canvas.width,
+          y: Math.random() * canvas.height - canvas.height,
+          w: Math.random() * 10 + 6,
+          h: Math.random() * 6 + 4,
+          color: colors[Math.floor(Math.random() * colors.length)],
+          speedY: Math.random() * 3 + 2,
+          speedX: Math.random() * 2 - 1,
+          rotation: Math.random() * 360,
+          rotationSpeed: Math.random() * 6 - 3
+        });
+      }
+    }
+
+    function updateConfetti() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      pieces.forEach((p, index) => {
+        p.y += p.speedY;
+        p.x += p.speedX;
+        p.rotation += p.rotationSpeed;
+
+        ctx.save();
+        ctx.translate(p.x, p.y);
+        ctx.rotate((p.rotation * Math.PI) / 180);
+        ctx.fillStyle = p.color;
+        ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+        ctx.restore();
+
+        if (p.y > canvas.height) {
+          pieces.splice(index, 1);
+        }
+      });
+
+      if (pieces.length > 0) {
+        animationId = requestAnimationFrame(updateConfetti);
+      }
+    }
+
+    let blownOut = false;
+
+    function celebrate() {
+      const flame = document.getElementById('flame');
+      const btn = document.getElementById('actionBtn');
+      const wishText = document.getElementById('wishText');
+
+      if (!blownOut) {
+        flame.classList.add('out');
+        btn.textContent = 'จุดพลุฉลองอีกรอบ!';
+        wishText.innerHTML = 'เย้! ขอให้คำอธิษฐานเป็นจริงทุกประการเลยนะ สุขสันต์วันเกิดอีกครั้ง! 🎉✨';
+        blownOut = true;
+      }
+
+      createConfetti(150);
+      cancelAnimationFrame(animationId);
+      updateConfetti();
+    }
+
+    window.onload = () => {
+      createConfetti(80);
+      updateConfetti();
+    };
+  </script>
+</body>
+</html>
