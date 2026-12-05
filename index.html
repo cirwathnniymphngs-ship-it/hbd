@@ -3,13 +3,14 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Happy Birthday Card</title>
+  <title>Happy Birthday Surprise</title>
   <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;600&family=Playfair+Display:ital,wght@0,700;1,700&display=swap" rel="stylesheet">
   <style>
     * {
       margin: 0;
       padding: 0;
       box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
     }
 
     body {
@@ -25,57 +26,162 @@
 
     .bg-glow {
       position: absolute;
-      width: 350px;
-      height: 350px;
+      width: 320px;
+      height: 320px;
       background: linear-gradient(45deg, #ff007f, #7928ca);
       border-radius: 50%;
-      filter: blur(120px);
-      opacity: 0.5;
+      filter: blur(110px);
+      opacity: 0.55;
       z-index: 0;
-      animation: floatGlow 8s infinite alternate ease-in-out;
+      animation: floatGlow 7s infinite alternate ease-in-out;
     }
 
     .bg-glow:nth-child(2) {
       background: linear-gradient(45deg, #ffbe0b, #fb5607);
-      right: 15%;
+      right: 10%;
       bottom: 10%;
-      animation-delay: -4s;
+      animation-delay: -3.5s;
     }
 
     @keyframes floatGlow {
-      0% { transform: translate(-30px, -20px) scale(1); }
-      100% { transform: translate(30px, 20px) scale(1.2); }
+      0% { transform: translate(-25px, -20px) scale(1); }
+      100% { transform: translate(25px, 20px) scale(1.15); }
     }
 
-    .card-container {
+    .wrapper {
       position: relative;
       z-index: 10;
       width: 90%;
-      max-width: 420px;
-      perspective: 1000px;
+      max-width: 400px;
     }
 
     .card {
       background: rgba(255, 255, 255, 0.08);
-      backdrop-filter: blur(20px);
-      -webkit-backdrop-filter: blur(20px);
-      border: 1px solid rgba(255, 255, 255, 0.2);
-      border-radius: 28px;
-      padding: 40px 30px;
+      backdrop-filter: blur(22px);
+      -webkit-backdrop-filter: blur(22px);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      border-radius: 30px;
+      padding: 36px 28px 28px;
       text-align: center;
-      box-shadow: 0 25px 50px rgba(0, 0, 0, 0.5);
-      transition: transform 0.6s cubic-bezier(0.23, 1, 0.32, 1);
+      box-shadow: 0 25px 55px rgba(0, 0, 0, 0.55);
+      min-height: 460px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
     }
 
-    .card:hover {
-      transform: translateY(-6px);
+    .page {
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      flex: 1;
+      animation: fadeSlideIn 0.55s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    .page.active {
+      display: flex;
+    }
+
+    @keyframes fadeSlideIn {
+      from {
+        opacity: 0;
+        transform: translateY(18px) scale(0.96);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    .tag {
+      font-size: 0.8rem;
+      letter-spacing: 2.5px;
+      text-transform: uppercase;
+      color: #ffbe0b;
+      margin-bottom: 8px;
+      font-weight: 600;
+    }
+
+    h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.2rem;
+      background: linear-gradient(to right, #ffffff, #ffd166, #ff758f);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 14px;
+      line-height: 1.2;
+    }
+
+    p {
+      font-size: 0.98rem;
+      font-weight: 300;
+      line-height: 1.7;
+      color: rgba(255, 255, 255, 0.88);
+    }
+
+    .envelope-box {
+      position: relative;
+      width: 170px;
+      height: 115px;
+      background: linear-gradient(135deg, #ff758f, #ff4d6d);
+      border-radius: 12px;
+      margin: 24px auto;
+      box-shadow: 0 15px 30px rgba(255, 77, 109, 0.4);
+      cursor: pointer;
+      transition: transform 0.3s ease;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .envelope-box:hover {
+      transform: scale(1.06) rotate(-2deg);
+    }
+
+    .envelope-flap {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 0;
+      height: 0;
+      border-left: 85px solid transparent;
+      border-right: 85px solid transparent;
+      border-top: 62px solid #ff8fa3;
+      border-radius: 12px 12px 0 0;
+      transform-origin: top;
+      transition: transform 0.5s ease;
+    }
+
+    .envelope-box.open .envelope-flap {
+      transform: rotateX(180deg);
+    }
+
+    .seal {
+      position: relative;
+      z-index: 2;
+      width: 38px;
+      height: 38px;
+      background: #ffbe0b;
+      border-radius: 50%;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-size: 1.1rem;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.25);
+      animation: pulse 1.5s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.12); }
     }
 
     .cake {
       position: relative;
       width: 120px;
       height: 90px;
-      margin: 20px auto 30px;
+      margin: 26px auto 24px;
     }
 
     .plate {
@@ -86,28 +192,25 @@
       height: 10px;
       background: #e2e8f0;
       border-radius: 10px;
-      box-shadow: 0 4px 10px rgba(0,0,0,0.4);
-    }
-
-    .layer {
-      position: absolute;
-      width: 100%;
-      background: #ff758f;
-      border-radius: 12px 12px 4px 4px;
     }
 
     .layer-bottom {
+      position: absolute;
       bottom: 0;
+      width: 100%;
       height: 40px;
       background: linear-gradient(to right, #ff4d6d, #ff758f);
+      border-radius: 10px 10px 4px 4px;
     }
 
     .layer-top {
+      position: absolute;
       bottom: 40px;
       left: 10px;
       width: 100px;
       height: 35px;
       background: linear-gradient(to right, #ff8fa3, #ffb3c1);
+      border-radius: 10px 10px 0 0;
     }
 
     .icing {
@@ -117,7 +220,7 @@
       width: 100px;
       height: 14px;
       background: #fff0f3;
-      border-radius: 12px 12px 8px 8px;
+      border-radius: 10px;
     }
 
     .candle {
@@ -141,8 +244,8 @@
       background: radial-gradient(circle, #fff 20%, #ffbe0b 60%, #fb5607 100%);
       border-radius: 50% 50% 20% 20%;
       box-shadow: 0 0 15px #ffbe0b, 0 0 30px #fb5607;
-      animation: flicker 0.8s infinite alternate;
-      transition: opacity 0.4s ease, transform 0.4s ease;
+      animation: flicker 0.7s infinite alternate;
+      transition: all 0.4s ease;
     }
 
     .flame.out {
@@ -151,57 +254,110 @@
     }
 
     @keyframes flicker {
-      0% { transform: translateX(-50%) scale(1) rotate(-2deg); }
-      100% { transform: translateX(-50%) scale(1.1) rotate(2deg); }
+      0% { transform: translateX(-50%) scale(1) rotate(-3deg); }
+      100% { transform: translateX(-50%) scale(1.12) rotate(3deg); }
     }
 
-    .subtitle {
-      font-size: 0.9rem;
-      letter-spacing: 3px;
-      text-transform: uppercase;
-      color: #ffbe0b;
-      margin-bottom: 8px;
+    .wish-box {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 20px;
+      padding: 20px 18px;
+      margin: 14px 0;
     }
 
-    h1 {
-      font-family: 'Playfair Display', serif;
-      font-size: 2.5rem;
-      background: linear-gradient(to right, #fff, #ffd166, #ff758f);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      margin-bottom: 16px;
-      line-height: 1.2;
+    .gift-box {
+      font-size: 4.5rem;
+      margin: 16px auto;
+      cursor: pointer;
+      user-select: none;
+      animation: wobble 1.8s infinite ease-in-out;
+      transition: transform 0.3s ease;
     }
 
-    .message {
-      font-size: 1rem;
-      font-weight: 300;
-      line-height: 1.7;
-      color: rgba(255, 255, 255, 0.88);
-      margin-bottom: 28px;
+    .gift-box.opened {
+      animation: none;
+      transform: scale(1.15);
     }
 
-    .btn-wish {
+    @keyframes wobble {
+      0%, 100% { transform: rotate(0deg); }
+      25% { transform: rotate(-7deg); }
+      75% { transform: rotate(7deg); }
+    }
+
+    .btn {
       background: linear-gradient(135deg, #ff007f, #ffbe0b);
       border: none;
-      padding: 14px 32px;
+      padding: 12px 28px;
       border-radius: 50px;
       color: #fff;
       font-family: 'Kanit', sans-serif;
-      font-size: 1rem;
+      font-size: 0.95rem;
       font-weight: 600;
       cursor: pointer;
-      box-shadow: 0 10px 25px rgba(255, 0, 127, 0.4);
+      margin-top: 18px;
+      box-shadow: 0 8px 20px rgba(255, 0, 127, 0.35);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 25px rgba(255, 0, 127, 0.5);
+    }
+
+    .btn:active {
+      transform: scale(0.96);
+    }
+
+    .nav-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 24px;
+      padding-top: 16px;
+      border-top: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    .nav-btn {
+      background: rgba(255, 255, 255, 0.12);
+      border: none;
+      color: #fff;
+      padding: 7px 14px;
+      border-radius: 20px;
+      font-family: 'Kanit', sans-serif;
+      font-size: 0.85rem;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+
+    .nav-btn:hover:not(:disabled) {
+      background: rgba(255, 255, 255, 0.25);
+    }
+
+    .nav-btn:disabled {
+      opacity: 0.3;
+      cursor: default;
+    }
+
+    .dots {
+      display: flex;
+      gap: 7px;
+    }
+
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.28);
       transition: all 0.3s ease;
+      cursor: pointer;
     }
 
-    .btn-wish:hover {
-      transform: scale(1.05);
-      box-shadow: 0 15px 30px rgba(255, 0, 127, 0.6);
-    }
-
-    .btn-wish:active {
-      transform: scale(0.97);
+    .dot.active {
+      width: 22px;
+      border-radius: 10px;
+      background: #ffbe0b;
     }
 
     canvas {
@@ -221,107 +377,218 @@
   <div class="bg-glow"></div>
   <canvas id="confetti"></canvas>
 
-  <div class="card-container">
+  <div class="wrapper">
     <div class="card">
-      <div class="subtitle">Special Day</div>
-      <h1>Happy Birthday!</h1>
 
-      <div class="cake">
-        <div class="plate"></div>
-        <div class="layer layer-bottom"></div>
-        <div class="layer layer-top"></div>
-        <div class="icing"></div>
-        <div class="candle">
-          <div class="flame" id="flame"></div>
+      <!-- หน้าที่ 1: ซองจดหมาย -->
+      <div class="page active" id="page1">
+        <div class="tag">For You</div>
+        <h1>You've Got Mail!</h1>
+        <p>มีการ์ดพิเศษส่งมาให้ในวันสำคัญ<br>ลองแตะที่ซองจดหมายเพื่อเปิดดูสิ</p>
+
+        <div class="envelope-box" id="envelope" onclick="openEnvelope()">
+          <div class="envelope-flap"></div>
+          <div class="seal">💌</div>
         </div>
+
+        <button class="btn" onclick="openEnvelope()">เปิดการ์ดเลย</button>
       </div>
 
-      <p class="message" id="wishText">
-        ขอให้ปีนี้เป็นปีที่เต็มไปด้วยรอยยิ้ม ความสุข และความสำเร็จในทุกสิ่งที่ตั้งใจไว้ สุขภาพแข็งแรงและเจอแต่เรื่องดีๆ ตลอดทั้งปีนะ!
-      </p>
+      <!-- หน้าที่ 2: เป่าเทียน -->
+      <div class="page" id="page2">
+        <div class="tag">Make a Wish</div>
+        <h1>Happy Birthday!</h1>
 
-      <button class="btn-wish" id="actionBtn" onclick="celebrate()">อธิษฐานแล้วเป่าเทียน</button>
+        <div class="cake">
+          <div class="plate"></div>
+          <div class="layer-bottom"></div>
+          <div class="layer-top"></div>
+          <div class="icing"></div>
+          <div class="candle">
+            <div class="flame" id="flame"></div>
+          </div>
+        </div>
+
+        <p id="cakeText">หลับตาอธิษฐานในใจ แล้วกดปุ่มเป่าเทียนนะ</p>
+        <button class="btn" id="blowBtn" onclick="blowCandle()">เป่าเทียนวันเกิด</button>
+      </div>
+
+      <!-- หน้าที่ 3: คำอวยพร -->
+      <div class="page" id="page3">
+        <div class="tag">Best Wishes</div>
+        <h1>ถึงคนพิเศษ</h1>
+
+        <div class="wish-box">
+          <p>
+            สุขสันต์วันเกิดนะ! ขอให้ปีนี้เป็นปีที่ใจดีกับเธอมากๆ 
+            ขอให้มีรอยยิ้มที่สดใสในทุกๆ วัน คิดหวังสิ่งใดก็ขอให้สมปรารถนา 
+            สุขภาพแข็งแรง และรายล้อมไปด้วยคนที่รักเสมอเลยนะ ✨
+          </p>
+        </div>
+
+        <button class="btn" onclick="nextPage()">เปิดดูหน้าถัดไป</button>
+      </div>
+
+      <!-- หน้าที่ 4: กล่องของขวัญ -->
+      <div class="page" id="page4">
+        <div class="tag">One More Thing</div>
+        <h1 id="giftTitle">ของขวัญชิ้นสุดท้าย</h1>
+
+        <div class="gift-box" id="giftBox" onclick="openGift()">🎁</div>
+
+        <p id="giftText">แตะที่กล่องของขวัญเพื่อเปิดดูคำอวยพรส่งท้าย</p>
+        <button class="btn" id="giftBtn" onclick="openGift()">เปิดกล่องของขวัญ</button>
+      </div>
+
+      <!-- แถบเลื่อนหน้าด้านล่าง -->
+      <div class="nav-bar">
+        <button class="nav-btn" id="prevBtn" onclick="prevPage()" disabled>← ก่อนหน้า</button>
+        <div class="dots" id="dots">
+          <span class="dot active" onclick="goToPage(1)"></span>
+          <span class="dot" onclick="goToPage(2)"></span>
+          <span class="dot" onclick="goToPage(3)"></span>
+          <span class="dot" onclick="goToPage(4)"></span>
+        </div>
+        <button class="nav-btn" id="nextBtn" onclick="nextPage()">ถัดไป →</button>
+      </div>
+
     </div>
   </div>
 
   <script>
+    let currentPage = 1;
+    const totalPages = 4;
+
+    function updateUI() {
+      for (let i = 1; i <= totalPages; i++) {
+        document.getElementById('page' + i).classList.remove('active');
+      }
+      document.getElementById('page' + currentPage).classList.add('active');
+
+      const dots = document.querySelectorAll('.dot');
+      dots.forEach((dot, idx) => {
+        dot.classList.toggle('active', idx + 1 === currentPage);
+      });
+
+      document.getElementById('prevBtn').disabled = currentPage === 1;
+      document.getElementById('nextBtn').disabled = currentPage === totalPages;
+    }
+
+    function nextPage() {
+      if (currentPage < totalPages) {
+        currentPage++;
+        updateUI();
+      }
+    }
+
+    function prevPage() {
+      if (currentPage > 1) {
+        currentPage--;
+        updateUI();
+      }
+    }
+
+    function goToPage(page) {
+      currentPage = page;
+      updateUI();
+    }
+
+    function openEnvelope() {
+      const env = document.getElementById('envelope');
+      env.classList.add('open');
+      setTimeout(() => {
+        nextPage();
+        env.classList.remove('open');
+      }, 550);
+    }
+
+    let candleBlown = false;
+    function blowCandle() {
+      const flame = document.getElementById('flame');
+      const text = document.getElementById('cakeText');
+      const btn = document.getElementById('blowBtn');
+
+      if (!candleBlown) {
+        flame.classList.add('out');
+        text.innerHTML = 'เย้! คำอธิษฐานส่งขึ้นฟ้าเรียบร้อยแล้ว 🎉';
+        btn.textContent = 'อ่านคำอวยพรต่อ →';
+        candleBlown = true;
+        fireConfetti(140);
+      } else {
+        nextPage();
+      }
+    }
+
+    let giftOpened = false;
+    function openGift() {
+      const box = document.getElementById('giftBox');
+      const title = document.getElementById('giftTitle');
+      const text = document.getElementById('giftText');
+      const btn = document.getElementById('giftBtn');
+
+      box.textContent = '🎉';
+      box.classList.add('opened');
+      title.textContent = 'Happy Birthday!';
+      text.innerHTML = 'ขอให้เป็นวันที่ดีที่สุดอีกหนึ่งวันในชีวิตนะ มีความสุขมากๆ ครับ! 💖🎂';
+      btn.textContent = 'ยิงพลุฉลองอีกรอบ ✨';
+      giftOpened = true;
+      fireConfetti(180);
+    }
+
+    // ระบบพลุกระดาษ
     const canvas = document.getElementById('confetti');
     const ctx = canvas.getContext('2d');
     let pieces = [];
-    let animationId;
+    let animId;
 
-    function resizeCanvas() {
+    function resize() {
       canvas.width = window.innerWidth;
       canvas.height = window.innerHeight;
     }
-    window.addEventListener('resize', resizeCanvas);
-    resizeCanvas();
+    window.addEventListener('resize', resize);
+    resize();
 
     const colors = ['#ff007f', '#ffbe0b', '#00f5d4', '#9b5de5', '#ffffff', '#ff758f'];
 
-    function createConfetti(count) {
+    function fireConfetti(count) {
       for (let i = 0; i < count; i++) {
         pieces.push({
           x: Math.random() * canvas.width,
           y: Math.random() * canvas.height - canvas.height,
-          w: Math.random() * 10 + 6,
+          w: Math.random() * 9 + 5,
           h: Math.random() * 6 + 4,
           color: colors[Math.floor(Math.random() * colors.length)],
-          speedY: Math.random() * 3 + 2,
+          speedY: Math.random() * 3.5 + 2,
           speedX: Math.random() * 2 - 1,
-          rotation: Math.random() * 360,
-          rotationSpeed: Math.random() * 6 - 3
+          rot: Math.random() * 360,
+          rotSpeed: Math.random() * 6 - 3
         });
       }
+      cancelAnimationFrame(animId);
+      animate();
     }
 
-    function updateConfetti() {
+    function animate() {
       ctx.clearRect(0, 0, canvas.width, canvas.height);
-      pieces.forEach((p, index) => {
+      pieces.forEach((p, i) => {
         p.y += p.speedY;
         p.x += p.speedX;
-        p.rotation += p.rotationSpeed;
+        p.rot += p.rotSpeed;
 
         ctx.save();
         ctx.translate(p.x, p.y);
-        ctx.rotate((p.rotation * Math.PI) / 180);
+        ctx.rotate((p.rot * Math.PI) / 180);
         ctx.fillStyle = p.color;
         ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
         ctx.restore();
 
-        if (p.y > canvas.height) {
-          pieces.splice(index, 1);
-        }
+        if (p.y > canvas.height) pieces.splice(i, 1);
       });
 
       if (pieces.length > 0) {
-        animationId = requestAnimationFrame(updateConfetti);
+        animId = requestAnimationFrame(animate);
       }
     }
-
-    let blownOut = false;
-
-    function celebrate() {
-      const flame = document.getElementById('flame');
-      const btn = document.getElementById('actionBtn');
-      const wishText = document.getElementById('wishText');
-
-      if (!blownOut) {
-        flame.classList.add('out');
-        btn.textContent = 'จุดพลุฉลองอีกรอบ!';
-        wishText.innerHTML = 'เย้! ขอให้คำอธิษฐานเป็นจริงทุกประการเลยนะ สุขสันต์วันเกิดอีกครั้ง! 🎉✨';
-        blownOut = true;
-      }
-
-      createConfetti(150);
-      cancelAnimationFrame(animationId);
-      updateConfetti();
-    }
-
-    window.onload = () => {
-      createConfetti(80);
-      updateConfetti();
-    };
   </script>
 </body>
 </html>
